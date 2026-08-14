@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: youtube-mcp
+  main:
+    web-application-type: servlet
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        protocol: sse
+        name: youtube-mcp
+        version: 0.0.1
+        enabled: true
+        type: sync
+        streamable-http:
+          mcp-endpoint: /mcp
+    openai:
+      api-key: ${OPENAI_API_KEY}
+
+serpapi:
+  api-key: ${GOOGLE_SERP_API_KEY}
+  base-url: https://serpapi.com/search.json
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+server:
+  port: 8082
